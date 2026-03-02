@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ produit.nom }}{% endblock %}
+
+{% block content %}
+<div class="produit-detail">
+    <img src="{{ url_for('static', filename='images/' + produit.image) }}" 
+         alt="{{ produit.nom }}" 
+         class="produit-detail-image"
+         onerror="this.src='https://via.placeholder.com/400x300?text={{ produit.nom|urlencode }}'">
+    
+    <h2>{{ produit.nom }}</h2>
+    
+    <p><strong>Prix :</strong> <span style="font-size: 1.5rem; color: #2c3e50;">{{ produit.prix }} €</span></p>
+    
+    <p><strong>Catégorie :</strong> {{ produit.categorie }}</p>
+    
+    <p><strong>Description :</strong></p>
+    <p style="line-height: 1.6;">{{ produit.description }}</p>
+    
+    <p><strong>Disponibilité :</strong> 
+        <span class="stock {% if produit.stock %}disponible{% else %}rupture{% endif %}">
+            {% if produit.stock %} En stock{% else %} Rupture de stock{% endif %}
+        </span>
+    </p>
+    
+    <p><strong>Référence :</strong> PROD-{{ produit.id }}</p>
+    
+    <a href="/produits" class="btn">← Retour aux produits</a>
+</div>
+{% endblock %}

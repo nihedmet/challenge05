@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block content %}
+<h2>{{ titre }}</h2>
+
+<div class="produits-grid">
+    {% for produit in produits %}
+    <div class="produit-card">
+        <img src="{{ url_for('static', filename='images/' + produit.image) }}" 
+             alt="{{ produit.nom }}" 
+             class="produit-image"
+             onerror="this.src='https://via.placeholder.com/300x200?text={{ produit.nom|urlencode }}'">
+        
+        <h3>{{ produit.nom }}</h3>
+        <p class="prix">{{ produit.prix }} €</p>
+        <p>{{ produit.description[:60] }}...</p>
+        <span class="stock {% if produit.stock %}disponible{% else %}rupture{% endif %}">
+            {% if produit.stock %}En stock{% else %} Rupture{% endif %}
+        </span>
+        <br>
+        <a href="/produit/{{ produit.id }}" class="btn">Voir détails</a>
+    </div>
+    {% else %}
+    <p>Aucun produit trouvé dans cette catégorie.</p>
+    {% endfor %}
+</div>
+{% endblock %}

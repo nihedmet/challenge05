@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titre %}Inscription{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">
+        <i class="fas fa-user-plus" style="color: #667eea;"></i> Inscription
+    </h2>
+    
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #555;">
+                <i class="fas fa-user"></i> Nom d'utilisateur
+            </label>
+            <input type="text" name="username" required
+                   style="width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #555;">
+                <i class="fas fa-envelope"></i> Email
+            </label>
+            <input type="email" name="email" required
+                   style="width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #555;">
+                <i class="fas fa-lock"></i> Mot de passe
+            </label>
+            <input type="password" name="password" required
+                   style="width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #555;">
+                <i class="fas fa-lock"></i> Confirmer le mot de passe
+            </label>
+            <input type="password" name="confirm_password" required
+                   style="width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+        </div>
+        
+        <button type="submit" 
+                style="width: 100%; padding: 1rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem;">
+            <i class="fas fa-user-plus"></i> S'inscrire
+        </button>
+    </form>
+    
+    <p style="text-align: center; color: #666;">
+        Déjà un compte ? 
+        <a href="/login" style="color: #667eea; text-decoration: none; font-weight: 600;">
+            Se connecter
+        </a>
+    </p>
+</div>
+{% endblock %}

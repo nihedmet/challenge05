@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titre %}Accueil{% endblock %}
+
+{% block content %}
+<h2>Bienvenue sur notre site de shopping !</h2>
+<p>Découvrez nos produits de qualité aux meilleurs prix.</p>
+
+<h3>Produits en vedette :</h3>
+<div class="produits-grid">
+    {% for produit in produits %}
+    <div class="produit-card">
+        <img src="{{ url_for('static', filename='images/' + produit.image) }}" 
+             alt="{{ produit.nom }}" 
+             class="produit-image"
+             onerror="this.src='https://via.placeholder.com/300x200?text={{ produit.nom|urlencode }}'">
+        
+        <h3>{{ produit.nom }}</h3>
+        <p class="prix">{{ produit.prix }} €</p>
+        <p>{{ produit.description[:50] }}...</p>
+        <span class="stock {% if produit.stock %}disponible{% else %}rupture{% endif %}">
+            {% if produit.stock %} En stock{% else %} Rupture{% endif %}
+        </span>
+        <br>
+        <a href="/produit/{{ produit.id }}" class="btn">Voir détails</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
